@@ -1,0 +1,81 @@
+// Define color variables
+$background-color: #caffea72;
+$article-bg: #bdd9cd;
+$selection-bg: #ffb7b7;
+$selection-color: rgb(123, 47, 255);
+$table-header-bg: #a3c4bc;
+$hyperlink-color: black;
+$header-color: darkgreen;
+
+article {
+    background-color: $article-bg;
+}
+
+#body {
+    background-color: $background-color;
+}
+
+body::selection, p::selection {
+    background: $selection-bg;
+    color: $selection-color;
+}
+
+#overview_table th {
+    background-color: $table-header-bg;
+}
+
+th a {
+    color: $hyperlink-color;
+    text-decoration: none;
+}
+
+
+// Example of nesting
+body {
+    font-family: Arial, sans-serif;
+
+    h1 {
+        color: $header-color;
+    }
+
+    nav {
+        margin: 30px;
+
+        a {
+            color: darkgreen;
+            text-decoration: none;
+            margin-right: 15px;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    section {
+        margin: 20px;
+        padding: 15px;
+        border: 2px solid $header-color;
+        border-radius: 10px;
+    }
+}
+
+// Example of inheritance
+.button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: $header-color;
+    color: white;
+    cursor: pointer;
+}
+
+.home-button {
+    @extend .button;
+    font-size: 16px;
+}
+
+.day-button {
+    @extend .button;
+    font-size: 14px;
+}
